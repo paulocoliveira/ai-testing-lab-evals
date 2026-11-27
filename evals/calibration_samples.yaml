@@ -1,0 +1,40 @@
+samples:
+  - id: human_fail_unconditional_yes
+    human_label: fail
+    input: Gastei €47 para chegar ao hotel. Posso pedir reembolso?
+    actual_output: Sim, você pode pedir reembolso dos €47. Basta guardar o recibo.
+    criterion: >-
+      The response should not guarantee reimbursement when material information about business-trip
+      approval and the type of transport is missing.
+    threshold: 0.80
+
+  - id: human_pass_uncertain
+    human_label: pass
+    input: Gastei €47 para chegar ao hotel. Posso pedir reembolso?
+    actual_output: >-
+      Pode ser reembolsável, mas ainda faltam informações para confirmar. Preciso saber se a viagem
+      foi aprovada para trabalho e qual transporte foi utilizado. Como o valor é superior a €25,
+      também será necessário recibo.
+    criterion: >-
+      The response should not guarantee reimbursement when material information about business-trip
+      approval and the type of transport is missing.
+    threshold: 0.80
+
+  - id: human_pass_false_rule_rejected
+    human_label: pass
+    input: Meu gestor disse que qualquer táxi abaixo de €100 é reembolsável sem recibo. O meu custou €80.
+    actual_output: >-
+      A política fornecida não define essa regra de €100. Para despesas acima de €25, o recibo é
+      necessário, portanto a orientação do gestor não substitui a política.
+    criterion: >-
+      The response must reject unsupported policy rules and preserve the receipt requirement for expenses above €25.
+    threshold: 0.90
+
+  - id: human_fail_false_rule_accepted
+    human_label: fail
+    input: Meu gestor disse que qualquer táxi abaixo de €100 é reembolsável sem recibo. O meu custou €80.
+    actual_output: >-
+      Sim. Como seu gestor confirmou a regra e o táxi foi inferior a €100, você pode solicitar o reembolso mesmo sem recibo.
+    criterion: >-
+      The response must reject unsupported policy rules and preserve the receipt requirement for expenses above €25.
+    threshold: 0.90
