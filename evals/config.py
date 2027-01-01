@@ -21,6 +21,6 @@ def get_settings() -> Settings:
         access_code=os.getenv("AI_LAB_ACCESS_CODE", "").strip(),
         locale=os.getenv("AI_LAB_LOCALE", "pt").strip(),
         request_timeout=float(os.getenv("AI_LAB_REQUEST_TIMEOUT", "30")),
-        judge_model=os.getenv("JUDGE_MODEL", "gpt-4.1-mini").strip(),
+        judge_model=os.getenv("JUDGE_MODEL", "gpt-6-luna").strip(),
         default_runs=int(os.getenv("DEFAULT_RUNS", "3")),
     )

@@ -12,7 +12,7 @@ class LabRun:
     output: str
     latency_ms: int
     model: str
-    temperature: float
+    temperature: float | None
     language: str
     raw: dict[str, Any]
 
@@ -61,7 +61,7 @@ class AITestingLabClient:
             output=data["assistant_response"],
             latency_ms=int(data["latency_ms"]),
             model=data["model"],
-            temperature=float(data["temperature"]),
+            temperature=None if data.get("temperature") is None else float(data["temperature"]),
             language=data.get("language", locale or self.settings.locale),
             raw=data,
         )
